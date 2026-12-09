@@ -47,7 +47,7 @@ The `APP_ENV` variable names the environment your application runs in. Set it to
 Laravel is more careful in production. For example:
 
 - Commands that can destroy data, like [`migrate`](migrations.md#running-migrations-in-production), ask you to confirm before they run.
-- Laravel [only answers requests](middleware.md#trusting-hosts) for the host in your `APP_URL` and its subdomains.
+- Laravel [only answers requests](middleware.md#trusting-hosts) for the host in your `APP_URL` and its subdomains, or on Laravel Cloud your environment's domains.
 
 You may also [run scheduled tasks](scheduling.md#additional-constraints) only in certain environments. Your tests always run in the `testing` environment.
 

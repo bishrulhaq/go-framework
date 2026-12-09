@@ -32,7 +32,7 @@ Reset emails are [queued](mail.md#queueing-mail) so the response doesn't wait fo
 
 Laravel keeps reset tokens in your default [cache](cache.md) store. When you run more than one server, use a store that every server shares, such as `database` or `redis`, not `memory`.
 
-Reset links start with the request's host. In production, Laravel answers only requests for the host in your `APP_URL` and its subdomains, so a forged `Host` header can't point a link at another site. If you serve other domains too, add them to your [trusted hosts](middleware.md#trusting-hosts).
+Reset links start with the request's host. In production, Laravel answers only requests for the host in your `APP_URL` and its subdomains, or on Laravel Cloud your environment's domains, so a forged `Host` header can't point a link at another site. If you serve other domains outside Laravel Cloud, add them to your [trusted hosts](middleware.md#trusting-hosts).
 
 <a name="routing"></a>
 ## Routing
