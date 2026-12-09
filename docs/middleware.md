@@ -381,6 +381,8 @@ Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 },
 ```
 
+On [Laravel Cloud](https://laravel.com/cloud), Laravel answers every host unless you list hosts yourself, because Laravel Cloud only sends your application requests for your environment's own domains. So adding a custom domain needs no change in your application.
+
 <a name="security-headers"></a>
 ### Security headers
 
