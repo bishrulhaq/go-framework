@@ -40,6 +40,28 @@ func TestOnlyTrustedHostsAreAnswered(t *testing.T) {
 	}
 }
 
+func TestEveryHostIsTrustedOnLaravelCloudUnlessHostsAreListed(t *testing.T) {
+	home := func(route *routing.Router) { route.Get("/", text("home")) }
+
+	for _, test := range []struct {
+		trust  middleware.TrustHosts
+		status int
+	}{
+		{middleware.TrustHosts{}, http.StatusOK},
+		{middleware.TrustHosts{Hosts: []string{"shop.test"}}, http.StatusBadRequest},
+	} {
+		cfg := settings()
+		cfg.App.Env = config.Production
+		cfg.App.URL = "https://example.com"
+		cfg.App.Cloud = true
+
+		res := serve(t, cfg, home, test.trust).Do(httptest.NewRequest(http.MethodGet, "http://other.test/", nil))
+		if res.Status != test.status {
+			t.Errorf("%+v answered other.test on Laravel Cloud with a %d, want %d", test.trust, res.Status, test.status)
+		}
+	}
+}
+
 func TestAnUntrustedHostIsNamed(t *testing.T) {
 	cfg := settings()
 	cfg.App.Env = config.Production
