@@ -19,7 +19,8 @@ import (
 type TrustHosts struct {
 	// Hosts lists trusted host patterns: "example.com" matches that exact
 	// host, "*.example.com" matches any subdomain, and "*" matches every host.
-	// When empty, TrustHosts trusts the host in APP_URL and its subdomains.
+	// When empty, TrustHosts trusts the host in APP_URL and its subdomains, or
+	// every host on Laravel Cloud.
 	Hosts []string
 }
 
@@ -28,6 +29,10 @@ type TrustHosts struct {
 func (m TrustHosts) Handle(r *web.Request, next web.Next) *web.Response {
 	cfg := config.From(r)
 	if cfg.App.Env == config.Local || cfg.App.Env == config.Testing {
+		return next(r)
+	}
+	// Laravel Cloud routes only the environment's own domains to the application.
+	if cfg.App.Cloud && len(m.Hosts) == 0 {
 		return next(r)
 	}
 
